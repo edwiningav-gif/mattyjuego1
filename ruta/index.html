@@ -97,16 +97,17 @@ input.txt:focus{border-color:var(--dorado)}
 .combo{display:inline-block;background:var(--rojo);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:.9rem;margin-left:6px}
 .calcq{font-family:'Baloo 2';font-size:3rem;font-weight:800;text-align:center;margin:10px 0}
 .hidden{display:none!important}
+.logo{height:72px;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.mattyimg{display:inline-block;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));animation:flota 3s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -6px}}
+#mattyBig{text-align:center}
 </style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
 <div class="wrap">
   <header class="top">
-    <div class="brand">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#C8962E"/><text x="20" y="28" text-anchor="middle" font-family="Baloo 2,Arial" font-weight="800" font-size="22" fill="#0B1F4B">E</text></svg>
-      <div><b>EQUINOCCIO</b><small>JUNTOS, ASEGUREMOS TU FUTURO</small></div>
-    </div>
+    <div class="brand"><img src="logo.webp" alt="Preuniversitario Equinoccio" class="logo"></div>
     <div class="pills">
       <span class="pill" id="pName">👤 —</span>
       <span class="pill" id="pTime">⏱ 00:00</span>
@@ -180,29 +181,10 @@ const store = {
 
 /* ================= Matty (quilico) ================= */
 function matty(size = 180, mood = 'feliz') {
-  const mouth = mood === 'triste'
-    ? '<path d="M88 118 q12 -8 24 0" stroke="#3a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : '<path d="M86 112 q14 12 28 0" stroke="#3a2a12" stroke-width="3" fill="none" stroke-linecap="round"/>';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" aria-label="Matty el quilico">
-  <ellipse cx="100" cy="188" rx="52" ry="7" fill="rgba(0,0,0,.15)"/>
-  <path d="M60 150 L40 185 L70 170 Z" fill="#b5652a"/><path d="M140 150 L160 185 L130 170 Z" fill="#b5652a"/>
-  <ellipse cx="100" cy="125" rx="58" ry="55" fill="#d9773a"/>
-  <ellipse cx="100" cy="140" rx="36" ry="34" fill="#f6e3c4"/>
-  <circle cx="90" cy="140" r="3" fill="#7a4a22"/><circle cx="108" cy="150" r="3" fill="#7a4a22"/><circle cx="96" cy="160" r="3" fill="#7a4a22"/>
-  <path d="M44 110 q-20 30 4 58 q14 -20 16 -50 Z" fill="#6f8fbf"/>
-  <path d="M156 110 q20 30 -4 58 q-14 -20 -16 -50 Z" fill="#6f8fbf"/>
-  <circle cx="100" cy="72" r="48" fill="#fff6ea"/>
-  <path d="M58 52 q42 -40 84 0 q-10 -26 -42 -28 q-32 2 -42 28Z" fill="#6f8fbf"/>
-  <path d="M68 70 q4 22 -6 36" stroke="#1d1d1d" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M132 70 q-4 22 6 36" stroke="#1d1d1d" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <circle cx="82" cy="74" r="11" fill="#1b1b1b"/><circle cx="118" cy="74" r="11" fill="#1b1b1b"/>
-  <circle cx="86" cy="70" r="4" fill="#fff"/><circle cx="122" cy="70" r="4" fill="#fff"/>
-  <path d="M93 86 L107 86 L100 100 Z" fill="#f0b429"/>
-  ${mouth}
-  <rect x="70" y="20" width="60" height="10" rx="3" fill="#0B1F4B"/><path d="M78 20 L100 6 L122 20 Z" fill="#0B1F4B"/><path d="M128 22 v16" stroke="#C8962E" stroke-width="3"/><circle cx="128" cy="40" r="4" fill="#C8962E"/>
-  </svg>`;
+  const st = mood === 'triste' ? 'filter:grayscale(.5);transform:rotate(-6deg);' : '';
+  return `<img src="matty.webp" alt="Matty, el quilico de Equinoccio" class="mattyimg" style="height:${size}px;${st}">`;
 }
-$('#mattyBig').innerHTML = matty(190);
+$('#mattyBig').innerHTML = matty(260);
 
 /* ================= Sonido ================= */
 let soundOn = true, actx = null;
@@ -487,7 +469,7 @@ function runAna(st){
 
 function runCalc(st){
   const g = $('#game'); let score = 0, ok = 0, n = 0, left = 90, cur;
-  g.innerHTML = head(st, '90 s') + `<div class="center"><div class="matty-bubble" style="justify-content:center">${matty(90)}<div class="bubble">Tienes 90 segundos. Escribe el resultado y presiona Enter. ¡Las operaciones se ponen más difíciles!</div></div>
+  g.innerHTML = head(st, '90 s') + `<div class="center"><div class="matty-bubble" style="justify-content:center">${matty(130)}<div class="bubble">Tienes 90 segundos. Escribe el resultado y presiona Enter. ¡Las operaciones se ponen más difíciles!</div></div>
     <button class="btn" id="goCalc" style="margin-top:16px">¡Empezar! ⏱</button></div>`;
   bindExit();
   $('#goCalc').onclick = () => {
@@ -555,7 +537,7 @@ function finish(st, score, ok, tot, isCalc, moves){
   const detail = isCalc ? `Resolviste <b>${ok}</b> operaciones correctas de ${n_or(tot)}.` : moves ? `Lo lograste en <b>${moves}</b> movimientos.` : `Acertaste <b>${ok}</b> de ${tot}.`;
   const msg = stars === 3 ? '¡Nivel leyenda! 🏆' : stars === 2 ? '¡Muy bien! Vas volando 🦅' : stars === 1 ? '¡Buen intento! Repite y supera tu marca' : '¡No te rindas! Matty cree en ti';
   const nextSt = STATIONS.find(s => !S.done[s.id]);
-  $('#game').innerHTML = `<div class="result">${matty(130, stars ? 'feliz' : 'triste')}
+  $('#game').innerHTML = `<div class="result">${matty(170, stars ? 'feliz' : 'triste')}
     <h2>${msg}</h2><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
     <p>${detail}</p><p style="font-size:1.3rem;margin-top:6px"><b>${score} puntos</b>${best && prev ? ' · ¡Nuevo récord personal! 🎉' : (!best ? ` · Tu mejor marca: ${prev.score}` : '')}</p>
     <div class="row" style="justify-content:center;margin-top:18px">
@@ -577,14 +559,14 @@ function renderFinal(){
   const medal = stars >= 20 ? ['🥇','Oro','¡Eres una mente brillante!'] : stars >= 13 ? ['🥈','Plata','¡Gran desempeño!'] : stars >= 6 ? ['🥉','Bronce','¡Buen trabajo, sigue entrenando!'] : ['🎖️','Explorador','¡Cada reto te hace más fuerte!'];
   const fecha = new Date().toLocaleDateString('es-EC', { day:'numeric', month:'long', year:'numeric' });
   $('#finalBox').innerHTML = `<div class="cert">
-    <div style="font-size:.8rem;letter-spacing:2px;color:#C8962E;font-weight:800">PREUNIVERSITARIO EQUINOCCIO</div>
+    <img src="logo.webp" alt="Preuniversitario Equinoccio" style="width:200px;max-width:70%">
     <h2>Certificado de la Ruta de Matty</h2>
     <p>Se otorga a</p><div class="name">${S.name.replace(/[<>&]/g, '')}</div>
     <div class="medal">${medal[0]}</div>
     <h3 class="baloo" style="font-size:1.5rem">Medalla de ${medal[1]}</h3>
     <p>${medal[2]}</p>
     <p style="margin-top:10px"><b>${total().toLocaleString('es-EC')}</b> puntos · <b>${stars}</b>/24 ⭐ · ${done}/8 estaciones · ${fmt(sec)} min</p>
-    <div style="display:flex;justify-content:center;margin-top:8px">${matty(90)}</div>
+    <div style="display:flex;justify-content:center;margin-top:8px">${matty(140)}</div>
     <p style="font-size:.85rem;color:#6b7280">${fecha} · “Juntos, aseguremos tu futuro”</p>
   </div>
   <p class="center" style="margin-top:12px;color:#6b7280">📸 ¡Toma captura y compártela con tu profe!</p>
